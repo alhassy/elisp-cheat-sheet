@@ -1,66 +1,66 @@
-# f7 preview changes
-# (local-set-key (kbd "<f7>") (lambda () (interactive) (async-shell-command (concat "open " (org-latex-export-to-pdf)))))
+#+title: Elisp Cheat Sheet
+#+author: Musa Al-hassy
+#+email: alhassy@gmail.com
+#+description: A quick reference to the core language of Emacs ---Editor MACroS.
+#+options: d:nil tags:nil toc:nil
+#+property: header-args :eval never-export
 
-:Not_ideal:
-#+BEGIN_SRC emacs-lisp
-(setq org-latex-listings 'minted
-      org-latex-packages-alist '(("" "minted"))
-      org-latex-pdf-process
-      '("pdflatex -shell-escape -interaction nonstopmode -output-directory %o %f"
-        "biber %b"
-        "pdflatex -shell-escape -interaction nonstopmode -output-directory %o %f"
-        "pdflatex -shell-escape -interaction nonstopmode -output-directory %o %f")
-)
-#+END_SRC
-:End:
+# One source, two looks: a web page, https://alhassy.com/elisp-cheat-sheet, as my blog :REDIRECT:s to this file; and
+# a landscape PDF, by https://github.com/alhassy/ox-cheat-sheet, or C-c C-e K O.  My blog publishes both.
+# Sections tagged :web: are for the page alone.
+#+pdf: cheat-sheet
+#+cheatsheet_title: Elisp Cheat Sheet
+#+cheatsheet_author: [[https://alhassy.com][Musa Al-hassy]]
+#+cheatsheet_url: https://alhassy.com/elisp-cheat-sheet
+#+cheatsheet_date: July 21, 2019
 
-* Header                                                     :ignore:
-#+TITLE: Elisp Reference Sheet
-# SUBTITLE: Cheat Sheet Template
-# DATE: << Winter 2019 >>
-# When we don't provide a date, one is provided for us.
-#+MACRO: URL https://github.com/alhassy/ElispCheatSheet
-#+MACRO: ShowURL @@latex:{\tiny\hspace{6em}\url{ {{{URL}}} } }@@
-#+AUTHOR: [[http://www.cas.mcmaster.ca/~alhassm/][Musa Al-hassy]] {{{ShowURL}}}
-#+EMAIL: alhassy@gmail.com
-#+DESCRIPTION: This document is written by Musa Al-hassy for his learning in the Winter of 2019.
-#+STARTUP: hideblocks
-#+STARTUP: overview
-#+TODO: TODO | spacing
-#+OPTIONS: d:nil
-#+INCLUDE: CheatSheet/CheatSheetSetup.org
+# The symbols we use, for LaTeX; \sym sets one sans the gaps that our maths has about it.
+#+latex_header: \usepackage{amsmath,amssymb}
+#+latex_header: \DeclareRobustCommand\sym[1]{\ifmmode#1\else{\mathsurround=0pt$#1$}\fi}
+#+latex_header: \setlength{\parskip}{0.2em}
+# Pygments boxes, in red, any symbol that it finds odd in code, such as ⋯; let's not.
+#+latex_header: \usepackage{etoolbox}
+#+latex_header: \AtBeginEnvironment{minted}{\renewcommand\fcolorbox[4][]{#4}}
+#+latex_header: \BeforeBeginEnvironment{minted}{\topsep=0.3em\partopsep=0pt}
+#+latex_header: \newunicodechar{…}{\ldots}
+#+latex_header: \newunicodechar{→}{\sym{\rightarrow}}
+#+latex_header: \newunicodechar{⇒}{\sym{\Rightarrow}}
+#+latex_header: \newunicodechar{≈}{\sym{\approx}}
+#+latex_header: \newunicodechar{≠}{\sym{\neq}}
+#+latex_header: \newunicodechar{≤}{\sym{\leq}}
+#+latex_header: \newunicodechar{↦}{\sym{\mapsto}}
+#+latex_header: \newunicodechar{⋯}{\sym{\cdots}}
+#+latex_header: \newunicodechar{∀}{\sym{\forall}}
+#+latex_header: \newunicodechar{∃}{\sym{\exists}}
+#+latex_header: \newunicodechar{Σ}{\sym{\Sigma}}
+#+latex_header: \newunicodechar{♥}{\sym{\heartsuit}}
+#+latex_header: \newunicodechar{‿}{\sym{\smile}}
+#+latex_header: \newunicodechar{₀}{\sym{{}_0}}
+#+latex_header: \newunicodechar{₁}{\sym{{}_1}}
+#+latex_header: \newunicodechar{₂}{\sym{{}_2}}
+#+latex_header: \newunicodechar{₃}{\sym{{}_3}}
+#+latex_header: \newunicodechar{ₖ}{\sym{{}_k}}
+#+latex_header: \newunicodechar{ₙ}{\sym{{}_n}}
+#+latex_header: \newunicodechar{ᵢ}{\sym{{}_i}}
+#+latex_header: \newunicodechar{₌}{\sym{{}_=}}
+#+latex_header: \newunicodechar{₊}{\sym{{}_+}}
+#+latex_header: \newunicodechar{ⁿ}{\sym{{}^n}}
 
-* LaTeX Setup                                                :ignore:
-# Can be obtained from: https://github.com/alhassy/MyUnicodeSymbols
-#
-#+LATEX_HEADER: \usepackage{/Users/musa/MyUnicodeSymbols/MyUnicodeSymbols}
+* Opening :web:ignore:
+:PROPERTIES:
+:CUSTOM_ID: opening
+:END:
 
-#+NAME: parallel enviro
-#+BEGIN_EXPORT latex
-% \setlength{\columnseprule}{2pt}
+#+begin_center
+badge:PDF|colourful_cheat_sheet|success|https://alhassy.com/elisp-cheat-sheet.pdf|gnuemacs
+#+end_center
 
-\renewenvironment{parallel}[1][2] % one argument, whose default value is literal `2`.
- {
-  \setlength{\columnseprule}{2pt}
-  \begin{minipage}[t]{\linewidth} % width of minipage is 100% times of \linewidth
-  \begin{multicols}{#1}  % default is `2`
- }
- {
- \setlength{\columnseprule}{0pt}
-  \end{multicols}
-  \end{minipage}
- }
-#+END_EXPORT
-
-# Removing the red box that appears in "minted" when using unicode.
-# Src: https://tex.stackexchange.com/questions/343494/minted-red-box-around-greek-characters
-#
-#+LATEX_HEADER: \makeatletter
-#+LATEX_HEADER: \AtBeginEnvironment{minted}{\dontdofcolorbox}
-#+LATEX_HEADER: \def\dontdofcolorbox{\renewcommand\fcolorbox[4][]{##4}}
-#+LATEX_HEADER: \makeatother
+Emacs Lisp is the language in which Emacs is written, and by which we make it our own. This is its core, on a few pages; it also comes as a [[https://alhassy.com/elisp-cheat-sheet.pdf][PDF]], to print and keep at hand. In what follows, ~e ;; ⇒ v~ means that ~e~ has the value ~v~.
 
 * Intro :ignore:
+:PROPERTIES:
+:CUSTOM_ID: intro
+:END:
 /Everything is a list!/
 
 - To find out more about ~name~ execute ~(describe-symbol 'name)~!
@@ -75,8 +75,10 @@
 :End:
 
 * Functions
+:PROPERTIES:
+:CUSTOM_ID: functions
+:END:
 
-#+latex: {\color{white}.}\vspace{-1em}
 + Function invocation: ~(f x₀ x₁ … xₙ)~. E.g., ~(+ 3 4)~ or ~(message "hello")~.
   - After the closing parens invoke ~C-x C-e~ to execute them.
   - /Warning!/ Arguments are evaluated *before* the function is executed.
@@ -92,7 +94,7 @@
   #+BEGIN_SRC elisp
   ;; “de”fine “fun”ctions
   (defun my-fun (arg₀ arg₁ … argₖ)         ;; header, signature
-    "This functions performs task …"       ;; documentation, optional
+    "This function performs task …"       ;; documentation, optional
     …sequence of instructions to perform… ) ;; body
   #+END_SRC
 
@@ -101,25 +103,24 @@
 
 + Anonymous functions: ~(lambda (arg₀ … argₖ) bodyHere)~.
   #
-  #+begin_parallel org
+  #+begin_parallel 2 :bar t
 #+BEGIN_SRC elisp
-;; make then way later invoke
+;; make, then invoke way later
 (setq my-f (lambda (x y) (+ x y)))
 (funcall my-f 1 2) ;; ⇒ 3
 ;; (my-f 1 2) ;; invalid!
-(funcall my-f 1 2) ;; ⇒ 3
 #+END_SRC
-\columnbreak
+#+columnbreak:
     #+BEGIN_SRC elisp
-;; make and immediately invoke
-(funcall (lambda (x y) (+ x y)) 1 2)
+    ;; make and immediately invoke
+    (funcall (lambda (x y) (+ x y))
+             1 2)
 
- ;; works, but is deprecated
-((lambda (x y) (+ x y)) 1 2)
-#+END_SRC
+     ;; works, but is deprecated
+    ((lambda (x y) (+ x y)) 1 2)
+    #+END_SRC
 #+end_parallel
 
-    #+latex: \vspace{-1em}
   # The last one is invalid since ~(f x0 … xk)~ is only meaningful for functions   ~f~ formed using ~defun~.
   # More honestly, Elisp has distinct namespaces for functions and variables.
 
@@ -132,7 +133,7 @@ https://www.gnu.org/software/emacs/manual/html_node/elisp/Function-Indirection.h
 :End:
 
 :To_investigate_further:
-#+latex: \room
+
   Indeed, ~(defun f (x₀ … xₖ) body) ≈ (fset 'f (lambda (x₀ … xₖ) body))~.
   - Using ~fset~, with quoted name, does not require using ~funcall~.
 
@@ -140,7 +141,6 @@ https://www.gnu.org/software/emacs/manual/html_node/elisp/Function-Indirection.h
    (defalias (quote f) (function (lambda (xs) body)))
 :End:
 
-#+latex: \room
 Functions are first-class values /but/ variables and functions have *separate namespaces*
 ---“Elisp is a Lisp-2 Language”.
 The function represented by the name /g/ is obtained
@@ -149,7 +149,6 @@ The function represented by the name /g/ is obtained
   ~lambda~ is a macro that calls ~function~ and so there is rarely any need to quote lambdas.
   If ~h~ is a variable referring to a function, then ~(funcall h x₀ … xₙ)~
   calls that function on arguments ~xᵢ~.
-  #+latex: \vspace{-0.4em}
   | ~(apply 'g x₀…xₖ '(xₖ…xₙ)) ≈ (funcall #'g x₀…xₙ) ≈ (g x₀…xₙ)~ |
 
   # “lambda” is actually a macro!
@@ -166,7 +165,6 @@ The function represented by the name /g/ is obtained
 #+END_SRC
 :End:
 
-#+latex: {\color{white}.}\vspace{-2.4em}
 #+BEGIN_SRC emacs-lisp
 ;; Recursion with the ‘tri’angle numbers: tri n = Σⁿᵢ₌₀ i.
 (defun tri (f n) (if (<= n 0) 0 (+ (funcall f n) (tri f (- n 1)))))
@@ -179,9 +177,8 @@ The function represented by the name /g/ is obtained
 #+END_SRC
 
 # ✓
-  #+latex: \vspace{-0.1em}
-+ → :: Use ~funcall~ or ~apply~ to call functions bound to variables.
-+ → :: Refer to functions outside of function calls by using a sharp quote, ~#'~.
++ Use ~funcall~ or ~apply~ to call functions bound to variables.
++ Refer to functions outside of function calls by using a sharp quote, ~#'~.
 :Generally:
 #+BEGIN_SRC emacs-lisp
 ;; Generally:
@@ -210,7 +207,7 @@ We may have positional ~optional~ arguments, or optional but named arguments
 ---for which position does not matter.
 Un-supplied optional arguments are bound to ~nil~.
 #
-#+begin_parallel org
+#+begin_parallel 2 :bar t
 #+BEGIN_SRC emacs-lisp
 (cl-defun f (a &optional b (c 5))
    (format "%s %s %s" a b c))
@@ -248,19 +245,19 @@ Keywords begin with a colon, ~:k~ is a constant whose value is ~:k~.
  4. The /sharp quote/ ~#'~ is short-hand for ~function~.
 
  #+begin_src emacs-lisp
-  (lambda (x) x)
-≈ #'(lambda (x) x)
-≈ (function (lambda (x) x))
+   (lambda (x) x)
+ ≈ #'(lambda (x) x)
+ ≈ (function (lambda (x) x))
 
-(macroexpand '#'(lambda (x) x) ;; ⇒ (function (lambda (x) x))
-(macroexpand ''(lambda (x) x))  ;; ⇒ (function (lambda (x) x))
+ (macroexpand '#'(lambda (x) x) ;; ⇒ (function (lambda (x) x))
+ (macroexpand ''(lambda (x) x))  ;; ⇒ (function (lambda (x) x))
 
-''(lambda (x) x) ;; A list of items: Literal lambda, List (x), Literal x
-;; TODO: MA: New adventure: When do we want to use quote-quote ?
+ ''(lambda (x) x) ;; A list of items: Literal lambda, List (x), Literal x
+ ;; TODO: MA: New adventure: When do we want to use quote-quote ?
 
-(funcall ''(lambda (x) (+ x 2)) 3)
+ (funcall ''(lambda (x) (+ x 2)) 3)
 
-;; Whence there is never any need to quote lambdas with either quote.
+ ;; Whence there is never any need to quote lambdas with either quote.
  #+end_src
 
 * TODO COMMENT interactive
@@ -273,6 +270,9 @@ here, this results in ~n~ being queried to the user.
 #+END_SRC
 
 * Quotes, Quasi-Quotes, and Unquotes
+:PROPERTIES:
+:CUSTOM_ID: quotes-quasi-quotes-and-unquotes
+:END:
 
 Quotes: ~'x~ refers to the /name/ rather than the /value/ of ~x~.
 
@@ -283,14 +283,14 @@ Quotes: ~'x~ refers to the /name/ rather than the /value/ of ~x~.
     rather than looking up the definition and evaluating.
     :TryItOut:
     #+BEGIN_SRC elisp
-(setq this 'hello)
-(setq that this)
+    (setq this 'hello)
+    (setq that this)
 
-;;  this  → hello
-;; 'this  → this
-;;  that  → hello
-;; 'that  → that
-#+END_SRC
+    ;;  this  → hello
+    ;; 'this  → this
+    ;;  that  → hello
+    ;; 'that  → that
+    #+END_SRC
     :End:
   - Note: ~'x ≈ (quote x)~.
 
@@ -304,18 +304,16 @@ Quotes: ~'x~ refers to the /name/ rather than the /value/ of ~x~.
 #+END_SRC
 :End:
 
-  #+latex: \room
 Akin to English, quoting a word refers to the word and not what it denotes.
 
 This lets us treat /code/ as /data/! E.g., ~'(+ 1 2)~ evaluates to ~(+ 1 2)~, a function call,
     not the value ~3~! Another example, ~*~ is code but ~'*~
     is data, and so ~(funcall '* 2 4)~ yields 8.
 
-#+latex: \room
 
 /Elisp expressions are either atoms or function application --nothing else!/
 
-‘Atoms’ are the simplest objects in Elisp: They evaluate to themselves; \newline
+‘Atoms’ are the simplest objects in Elisp: They evaluate to themselves;
 e.g., ~5, "a", 2.78, 'hello, [1 "two" three]~.
     :lambdas_are_not_literals:
      lambda's form function literals in that, e.g.,
@@ -327,19 +325,16 @@ e.g., ~5, "a", 2.78, 'hello, [1 "two" three]~.
   # Reddit/skeeto: There are lots of types in Emacs Lisp that are "atoms" but not actually atomic: vectors, records, hash tables, etc.
 
 
-#+latex: \room
-
 An English sentence is a list of words; if we want to make a sentence where some of
 the words are parameters, then we use a quasi-quote --it's like a quote, but allows
 us to evaluate data if we prefix it with a comma. It's usually the case that the
 quasi-quoted sentence happens to be a function call! In which case, we use ~eval~
 which executes code that is in data form; i.e., is quoted.
 
-#+latex: \room
 Macros are essentially functions that return sentences, lists, which may happen to
 contain code.
 
-#+begin_parallel org
+#+begin_parallel 2 :bar t
 #+BEGIN_SRC emacs-lisp
 ;; Quotes / sentences / data
 '(I am a sentence)
@@ -355,7 +350,7 @@ contain code.
 ;; Quasi-quotes: Sentences with a
 ;; computation, code, in them.
 `(Hello ,name and welcome)
-`(+ 1 ,(+ 1 1))  ;; ⇒ '(+ 1 2)
+`(+ 1 ,(+ 1 1))  ;; ⇒ (+ 1 2)
 #+END_SRC
 #+end_parallel
 
@@ -363,20 +358,25 @@ As the final example shows, Lisp treats data and code interchangeably.
 A language that uses the same structure to store data and code is called ‘homoiconic’.
 
 * Reads
+:PROPERTIES:
+:CUSTOM_ID: reads
+:END:
 
-#+latex: {\color{white}.}\vspace{-1em}
 + [[http://sachachua.com/blog/wp-content/uploads/2013/05/How-to-Learn-Emacs-v2-Large.png][How to Learn Emacs: A Hand-drawn One-pager for Beginners / A visual tutorial]]
-+ [[https://emacs-doctor.com/learn-emacs-lisp-in-15-minutes.html][Learn Emacs Lisp in 15 minutes]] --- https://learnxinyminutes.com/
-+ [[https://www.gnu.org/software/emacs/manual/html_node/eintr/index.html#Top][An Introduction to Programming in Emacs Lisp]] @@latex: \hfill  ---also @@ [[http://landoflisp.com/][Land of Lisp]]
++ [[https://emacs-doctor.com/learn-emacs-lisp-in-15-minutes.html][Learn Emacs Lisp in 15 minutes]], or [[https://learnxinyminutes.com/][many another language]]
++ [[https://www.gnu.org/software/emacs/manual/html_node/eintr/index.html#Top][An Introduction to Programming in Emacs Lisp]]; also, [[http://landoflisp.com/][Land of Lisp]]
 + [[https://www.gnu.org/software/emacs/manual/html_node/elisp/index.html#Top][GNU Emacs Lisp Reference Manual]]
 
 * Variables
+:PROPERTIES:
+:CUSTOM_ID: variables
+:END:
 # (describe-symbol 'make-variable-buffer-local)
 
 + Global Variables, Create & Update: ~(setq name value)~.
   - Generally: ~(setq name₀ value₀ ⋯ nameₖ valueₖ)~.
 
-  Use ~devfar~ for global variables since it
+  Use ~defvar~ for global variables since it
   permits a documentation string --but updates must be performed with ~setq~.
   E.g., ~(defvar my-x 14 "my cool thing")~.
 
@@ -412,8 +412,8 @@ my-x ;; ⇒ now 16
   - ~let*~ permits later bindings to refer to earlier ones.
   - The simpler ~let~ indicates to the reader that there are no dependencies between the variables.
   - let ≈ parallel; let* ≈ sequential.
-  - Local functions declared with ~flet~ and ~flet*~; e.g.,
-    ~(flet ((go (x) (+ 2 x))) (go 3))~.
+  - Local functions declared with ~cl-flet~, or ~cl-labels~ if they call themselves; e.g.,
+    ~(cl-flet ((go (x) (+ 2 x))) (go 3))~.
 
 + Any sequence of symbols is a valid identifier, including ~x, x-y/z, --<<==>>--~
   and even ~∀∃~. Elisp names are case sensitive.
@@ -429,37 +429,39 @@ my-x ;; ⇒ now 16
 (eq '∀∃ '∀∃)         ;; true
 
 ;; Elisp names are case sensitive
-(eq 'foobar 'fOoBaR) ;; ⇒ false
+(eq 'foobar 'fOoBaR) ;; ⇒ nil
 #+END_SRC
 :End:
 
-+ Elisp is dynamically scoped: The caller's stack is accessible by default!
++ Files should start with ~;; -*- lexical-binding: t; -*-~, so that a local variable is only visible where it's written.
+  Otherwise, in Emacs 30 and older, or for any variable made by ~defvar~, Elisp is /dynamically scoped/: The caller's locals are accessible!
   #+BEGIN_SRC emacs-lisp
-(defun woah ()
-  "If any caller has a local ‘work’, they're in for a nasty bug
-   from me! Moreover, they better have ‘a’ defined in scope!"
-  (setq work (* a 111))) ;; Benefit: Variable-based scoped configuration.
+  (defvar work nil) (defvar a nil) ;; Hence, dynamically scoped.
 
-(defun add-one (x)
-  "Just adding one to input, innocently calling library method ‘woah’."
-  (let ((work (+ 1 x)) (a 6))
-    (woah) ;; May change ‘work’ or access ‘a’!
-    work
+  (defun woah ()
+    "If any caller has a local ‘work’, they're in for a nasty bug
+     from me! Moreover, they better have ‘a’ defined in scope!"
+    (setq work (* a 111))) ;; Benefit: Scoped configuration.
+
+  (defun add-one (x)
+    "Just adding one to input, innocently calling library method ‘woah’."
+    (let ((work (+ 1 x)) (a 6))
+      (woah) ;; May change ‘work’ or access ‘a’!
+      work
+    )
   )
-)
 
-;; (add-one 2) ⇒ 666
-#+END_SRC
+  (add-one 2) ;; ⇒ 666
+  #+END_SRC
 
 :Todo_mention_lexcial_binding:
 https://www.gnu.org/software/emacs/manual/html_node/elisp/Lexical-Binding.html
 :End:
 
-* spacing COMMENT newpage                                                    :ignore:
-#+latex: \newpage
-* spacing COMMENT newpage                                                    :ignore:
-#+latex: \newpage
 * Lists and List-Like Structures
+:PROPERTIES:
+:CUSTOM_ID: lists-and-list-like-structures
+:END:
 
 + Produce a syntactic, un-evaluated list, we use the single quote:
   ~'(1 2 3)~.
@@ -477,9 +479,9 @@ https://www.gnu.org/software/emacs/manual/html_node/elisp/Lexical-Binding.html
 #
 # (describe-symbol 'remove-if-not) ;; “filter” ;-)
 
-E.g., ~(cons 1 (cons "a" (cons 'nice nil))) ≈ (list 1 "a" 'nice) ≈ '(1 "a" nice)~.
+By way of example:
+| ~(cons 1 (cons "a" (cons 'nice nil))) ≈ (list 1 "a" 'nice) ≈ '(1 "a" nice)~ |
 
-#+latex: \room
 Since variables refer to literals and functions have lambdas as literals, we
 can produce forms that take functions as arguments. E.g., the standard ~mapcar~
 may be construed:
@@ -511,12 +513,10 @@ Pairs: ~(x . y) ≈ (cons x y)~.
 #+END_SRC
 :End:
 
-#+latex: \room
 (Rose) Trees in lisp are easily formed as lists of lists where each inner
    list is of length 2:
    The first symbol is the parent node and the second is the list of children.
 
-#+latex: \room
 Lists are formed by chains of cons cells, so getting and setting are very slow;
 likewise for alists. If performance is desired, one uses arrays and hash tables,
 respectively, instead. In particular, the performance of arrays and hash tables always
@@ -527,7 +527,6 @@ However, the size of an array is fixed ---it cannot change and thus grow--- and 
 tables have a lookup cost as well as issues with "hash collisions". Their use is worth
 it for large amounts of data, otherwise lists are the way to go.
 
-#+latex: \room
 An [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Arrays.html][array]] is created like a list but using [only square brackets] with getter ~(aref arr index)~.
 
 A hash table is created with ~(make-hash-table)~ with getter ~(gethash key table)~.
@@ -541,16 +540,18 @@ A hash table is created with ~(make-hash-table)~ with getter ~(gethash key table
 (setq drinks (make-hash-table))
 (setf (gethash 'mary drinks) 'tea)
 (setf (gethash 'mary drinks) 'chai)
-(gethash 'mary drinks) ;; ⇒ 'chai
+(gethash 'mary drinks) ;; ⇒ chai
 #+END_SRC
 :End:
 
-#+latex: \room
 What if you look up a key and get ~nil~, is there no value for that key or is the value
 ~nil~? ~gethash~ takes a final, optional, argument which is the value to return when the
 key is not found; it is ~nil~ by default.
 
 * Generic Setters
+:PROPERTIES:
+:CUSTOM_ID: generic-setters
+:END:
 
 Since everything is a list in lisp, if ~G~ is a way to get a value from variable ~x~, then ~(setf G e)~ updates ~x~ so that the location ~G~ now refers to element ~e~.
 Hence, once you have a getter ~G~ you freely obtain a setter ~(setf G ⋯)~.
@@ -560,19 +561,20 @@ Hence, once you have a getter ~G~ you freely obtain a setter ~(setf G ⋯)~.
 
 #+BEGIN_SRC emacs-lisp
 ;; Element update
-(setq x '(0 1 2 3))    ;; x ⇒ '(0 1 2     3)
-(setf (nth 2 x) 'nice) ;; x ⇒ '(0 1 'nice 3)
+(setq x (list 0 1 2 3)) ;; x ⇒ (0 1 2    3)
+(setf (nth 2 x) 'nice)  ;; x ⇒ (0 1 nice 3)
 
 ;; Circular list
-(setq y '(a b c))   ;; y ⇒ '(a b c)
-(setf (cdddr y) y)  ;; y ⇒ '(a b c a b . #2)
+(setq y (list 'a 'b 'c)) ;; y ⇒ (a b c)
+(setf (cdddr y) y)       ;; y ⇒ (a b c a b . #2)
 ;; “#2” means repeat from index 2.
 (nth 99 y) ;; ⇒ a
 #+END_SRC
 
-* spacing newpage                                                    :ignore:
-#+latex: \newpage
 * Records
+:PROPERTIES:
+:CUSTOM_ID: records
+:END:
 
 If we want to keep a list of related properties in a list, then we have to remember
 which position keeps track of which item and may write helper functions to keep track
@@ -584,7 +586,7 @@ Printing and reading symmetry works as expected with structures and updates happ
 :End:
 
 #+BEGIN_SRC elisp
-(defstruct X "Record with fields/slots fᵢ having defaults dᵢ"
+(cl-defstruct X "Record with fields/slots fᵢ having defaults dᵢ"
   (f₀ d₀) ⋯ (fₖ dₖ))
 
 ;; Automatic constructor is “make-X” with keyword parameters for
@@ -593,17 +595,18 @@ Printing and reading symmetry works as expected with structures and updates happ
 (make-X :f₀ val₀ :f₁ val₁ ⋯ :fₖ valₖ) ;; Any, or all, fᵢ may be omitted
 
 ;; Automatic runtime predicate for the new type.
-(X-p (make-X)) ;; ⇒ true
+(X-p (make-X)) ;; ⇒ t
 (X-p 'nope)    ;; ⇒ nil
 
 ;; Field accessors “X-fᵢ” take an X record and yield its value.
 
 ;; Field update: (setf (X-fᵢ x) valᵢ)
 
-(defstruct book
+(cl-defstruct book
   title  (year  0))
 
-(setq ladm (make-book :title "Logical Approach to Discrete Math" :year 1993))
+(setq ladm (make-book :year 1993
+                      :title "Logical Approach to Discrete Math"))
 (book-title ladm) ;; ⇒ "Logical Approach to Discrete Math"
 (setf (book-title ladm) "LADM")
 (book-title ladm) ;; ⇒ "LADM"
@@ -613,6 +616,9 @@ Advanced OOP constructs can be found within the CLOS, Common Lisp Object System;
 which is also used as a research tool for studying OOP ideas.
 
 * Block of Code
+:PROPERTIES:
+:CUSTOM_ID: block-of-code
+:END:
 
 Use the ~progn~ function to treat multiple expressions as a single expression. E.g.,
 #+BEGIN_SRC elisp
@@ -625,7 +631,7 @@ Use the ~progn~ function to treat multiple expressions as a single expression. E
   23    ;; Explicit return value
 )
 #+END_SRC
-This' like curly-braces in C or Java. The difference is that the last expression is considered
+This is like curly braces in C or Java. The difference is that the last expression is considered
 the ‘return value’ of the block.
 
 Herein, a ‘block’ is a number of sequential expressions which needn't be wrapped with a ~progn~ form.
@@ -635,7 +641,7 @@ Herein, a ‘block’ is a number of sequential expressions which needn't be wra
     * Maybe monad!
   - Perform multiple statements until one of them succeeds, returns non-~nil~: ~(or s₀ s₁ … sₖ)~.
 
-  We can coerce a statement ~sᵢ~ to returning non-~nil~ as so: (~progn sᵢ t)~.
+  We can coerce a statement ~sᵢ~ to returning non-~nil~ as so: ~(progn sᵢ t)~.
   Likewise, coerce failure by ~(progn sᵢ nil)~.
 
 :TryItOut:
@@ -672,7 +678,7 @@ Herein, a ‘block’ is a number of sequential expressions which needn't be wra
 
 :End:
 
-+ Jumps, Control-flow transfer: Perform multiple statements and decide when and where you would like to stop. This' akin to C's ~goto~'s; declare a label with ~catch~ and goto it with ~throw~.
++ Jumps, Control-flow transfer: Perform multiple statements and decide when and where you would like to stop. This is akin to C's ~goto~'s; declare a label with ~catch~ and goto it with ~throw~.
   - ~(catch 'my-jump bodyBlock)~ where the body may contain ~(throw 'my-jump returnValue)~;
   the value of the catch/throw is then ~returnValue~.
   - Useful for when the ~bodyBlock~ is, say, a loop.
@@ -689,11 +695,14 @@ Herein, a ‘block’ is a number of sequential expressions which needn't be wra
 + ~and, or~ can be thought of as instance of catch/throw, whence they are control flow
   first and Boolean operations second.
     #+BEGIN_SRC emacs-lisp
-  (and s₀ ⋯ sₙ e)  ⇒  when all xᵢ are true, do e
-  (or  s₀ ⋯ sₙ e)  ⇒  when no xᵢ is true, do e
-#+END_SRC
+    (and s₀ ⋯ sₙ e)  ⇒  when all sᵢ are true, do e
+    (or  s₀ ⋯ sₙ e)  ⇒  when no sᵢ is true, do e
+    #+END_SRC
 
 * Conditionals
+:PROPERTIES:
+:CUSTOM_ID: conditionals
+:END:
 
 + Booleans: ~nil~, the empty list ~()~, is considered /false/, all else
   is /true/.
@@ -702,13 +711,13 @@ Herein, a ‘block’ is a number of sequential expressions which needn't be wra
   - Comparisons: As expected; e.g., ~(<= x y)~ denotes /x ≤ y/.
 
 + ~(if condition thenExpr optionalElseBlock)~
-  - Note: ~(if x y) ≈ (if x y nil)~; \newline better: ~(when c thenBlock) ≈ (if c (progn thenBlock))~.
+  - Note: ~(if x y) ≈ (if x y nil)~; better: ~(when c thenBlock) ≈ (if c (progn thenBlock))~.
   - Note the else-clause is a ‘block’: Everything after the then-clause is considered to be part of it.
   - ~(if xs ⋯)~ means “if xs is nonempty then ⋯” is akin to C style idioms on
     linked lists.
 
 #
-#+begin_parallel org
+#+begin_parallel 2 :bar t
 #+BEGIN_SRC emacs-lisp
 (cond
   (test₀
@@ -719,19 +728,19 @@ Herein, a ‘block’ is a number of sequential expressions which needn't be wra
   (t                    ;; optional
     defaultActionBlock))
 #+END_SRC
-  \columnbreak
+#+columnbreak:
    #+BEGIN_SRC emacs-lisp
-;; pattern matching on any type
-(defun go (x)
-  (pcase x
-    ('bob 1972)
-    (`(,a ,_ ,c) (+ a c))
-    (otherwise "Shucks!")))
+   ;; pattern matching on any type
+   (defun go (x)
+     (pcase x
+       ('bob 1972)
+       (`(,a ,_ ,c) (+ a c))
+       (otherwise "Shucks!")))
 
-(go 'bob)     ;; ⇒ 1972
-(go '(1 2 3)) ;; ⇒ 4
-(go 'hallo)   ;; "Shucks!"
-#+END_SRC
+   (go 'bob)     ;; ⇒ 1972
+   (go '(1 2 3)) ;; ⇒ 4
+   (go 'hallo)   ;; "Shucks!"
+   #+END_SRC
 #+end_parallel
 
 Avoid nested if-then-else clauses by using a ~cond~ statement --a (lazy) generalisation
@@ -748,7 +757,6 @@ Or use [[http://www.wilfred.me.uk/blog/2017/03/19/pattern-matching-in-emacs-lisp
 #+END_SRC
 :End:
 
-#+latex: \room
 Hint: If you write a predicate, think of what else you can return besides ~t~; such as
 a witness to why you're returning truth --all non-nil values denote true after all.
 E.g., ~(member e xs)~ returns the sublist of ~xs~ that begins with ~e~.
@@ -760,26 +768,26 @@ E.g., ~(member e xs)~ returns the sublist of ~xs~ that begins with ~e~.
 #+END_SRC
 :End:
 
-* spacing COMMENT vfill                                                     :ignore:
-\vfill
-
-
 * Loops
+:PROPERTIES:
+:CUSTOM_ID: loops
+:END:
 
 Let's sum the first ~100~ numbers in 3 ways.
 #
-#+begin_parallel org
+#+begin_parallel 2 :bar t
 #+BEGIN_SRC elisp
 (let ((n 100) (i 0) (sum 0))
   (while (<= i n)
-    (incf sum i) (incf i))
-    (message (format "sum: %s" sum)))
+    (cl-incf sum i) (cl-incf i))
+  (message (format "sum: %s" sum)))
 #+END_SRC
-\columnbreak
+#+columnbreak:
 
-| _C_      | _Elisp_      |
-| ~x += y~ | ~(incf x y)~ |
-| ~x -= y~ | ~(decf x y)~ |
+| C        | Elisp           |
+|----------+-----------------|
+| ~x += y~ | ~(cl-incf x y)~ |
+| ~x -= y~ | ~(cl-decf x y)~ |
 
 ~y~ is optional, and is 1 by default.
 #+end_parallel
@@ -791,43 +799,45 @@ Let's sum the first ~100~ numbers in 3 ways.
 #+BEGIN_SRC elisp
 ;; Repeat body n times, where i is current iteration.
 (let ((result 0) (n 100))
-  (dotimes (i (1+ n) result) (incf result i)))
+  (dotimes (i (1+ n) result) (cl-incf result i)))
 
 ;; A for-each loop: Iterate through the list [0..100].
 (let ((result 0) (mylist (number-sequence 0 100)))
-  (dolist (e mylist result) (incf result e)))
+  (dolist (e mylist result) (cl-incf result e)))
 #+END_SRC
 
 In both loops, ~result~ is optional and defaults to nil.
 It is the return value of the loop expression.
-#+latex: \vspace{-1em}
-| *Example of Above Constructs* |
-#+latex: \vspace{-1em}
+/An example of the above constructs:/
+
 #+BEGIN_SRC emacs-lisp
 (defun my/cool-function (N D)
-  "Sum the numbers 0..N that are not divisible by D"
+  "Sum the numbers less than N that are not divisible by D"
   (catch 'return
     (when (< N 0) (throw 'return 0)) ;; early exit
     (let ((counter 0) (sum 0))
       (catch 'break
-    (while 'true
-      (catch 'continue
-        (incf counter)
-        (cond ((equal counter N)       (throw 'break sum   ))
-           ((zerop (% counter D))  (throw 'continue nil))
-           ('otherwise             (incf sum counter   )) )))))))
+        (while t
+          (catch 'continue
+            (cl-incf counter)
+            (cond ((equal counter N)      (throw 'break sum))
+                  ((zerop (% counter D))  (throw 'continue nil))
+                  (t                      (cl-incf sum counter)))))))))
 
 (my/cool-function  100 3)  ;; ⇒ 3267
 (my/cool-function  100 5)  ;; ⇒ 4000
 (my/cool-function -100 7)  ;; ⇒ 0
 #+END_SRC
 
-The special [[http://www.gigamonkeys.com/book/loop-for-black-belts.html][loop]] construct provides immensely many options to form
+The ~cl-loop~ construct, see [[http://www.gigamonkeys.com/book/loop-for-black-belts.html][LOOP for Black Belts]], provides immensely many options to form
 nearly any kind of imperative loop. E.g., Python-style ‘downfrom’ for-loops
-and Java do-while loops. I personally prefer functional programming, so wont
+and Java do-while loops. I personally prefer functional programming, so won't
 look into this much.
 
 * Exception Handling
+:PROPERTIES:
+:CUSTOM_ID: exception-handling
+:END:
 
 We can attempt a dangerous clause and catch a possible exceptional case
 --below we do not do so via ~nil~-- for which we have an associated handler.
@@ -842,11 +852,14 @@ We can attempt a dangerous clause and catch a possible exceptional case
 #+END_SRC
 
 * Types & Overloading
+:PROPERTIES:
+:CUSTOM_ID: types-overloading
+:END:
 
 Since Lisp is dynamically typed, a variable can have any kind of data, possibly
-different kinds if data at different times in running a program.
+different kinds of data at different times in running a program.
 We can use ~type-of~ to get the type of a given value; suffixing that with ~p~
-gives the associated predicate; \newline e.g., ~function ↦ functionp~.
+gives the associated predicate; e.g., ~function ↦ functionp~.
 :More:
 The following predicates tell us what kind of data a variable
 has: ~numberp, arrayp, characterp,~
@@ -884,7 +897,7 @@ types, hence the types of each declaration need to differ in at least one argume
 (sad-add 2 3)       ;; ⇒ 5
 (sad-add 'nice "3") ;; ⇒ "nice + 3"
 
-;; Better: Seperation of concerns.
+;; Better: Separation of concerns.
 ;;
 (cl-defmethod add ((a number) (b number)) (+ a b))      ;; number types
 (cl-defmethod add ((a t) (b t)) (format "%s + %s" a b)) ;; catchall types
@@ -893,73 +906,67 @@ types, hence the types of each declaration need to differ in at least one argume
 (add 'nice "3") ;; ⇒ "nice + 3"
 #+END_SRC
 
-While list specific functions like list-length and mapcar may be more efficient than
+While list specific functions like ~car~ and ~mapcar~ may be more efficient than
 generic functions, which require extra type checking, the generic ones are easier to
 remember. The following generic functions work on lists, arrays, and strings:
-+ ~find-if~, gets first value satisfying a predicate.
-+ ~count~, finds how often an element appears in a sequence
-+ ~position~, finds the index of a given element.
-+ ~some~, check if any element satisfies a given predicate
-+ ~every~, check if every element satisfies the given predicate
-+ ~reduce~, takes a binary operation and a sequence and mimics a for-loop.
-  Use keyword ~:initial-value~ to specify the starting value, otherwise use head of
-  sequence.
-+ ~sum~, add all numbers; crash for strings.
-+ ~length, subseq, sort~.
-:More:
-+ ~map~, like ~mapcar~ but works for any sequence with the added ability to transform
-  sequences to other types: Its first argument could be ~'list~ even if we operate in a
-  string, so that the list is converted after the operation is mapped.
-+ ~subseq~, yields subsequence according to given indices.
-+ ~sort~, takes an ordering relation and sorts according to it.
-:End:
++ ~seq-find~, gets the first element satisfying a predicate.
++ ~seq-filter~, gets all of them; and ~seq-remove~, the others.
++ ~seq-count~, finds how many elements satisfy a predicate.
++ ~seq-position~, finds the index of a given element.
++ ~seq-some~, checks if any element satisfies a given predicate.
++ ~seq-every-p~, checks if every element satisfies the given predicate.
++ ~seq-reduce~, takes a binary operation, a sequence, and a starting value, and mimics a for-loop;
+  e.g., ~(seq-reduce #'+ '(1 2 3) 0)~ is 6.
++ ~seq-map~, is like ~mapcar~; ~seq-subseq~, yields the elements between two indices.
++ ~length~ and ~sort~; the latter takes a sequence, then an ordering relation.
 
 [[https://github.com/magnars/dash.el][dash]] is a modern list library for Emacs that uses Haskell-like names for list operations ;-)
 Likewise, [[https://github.com/magnars/s.el][s]] is a useful Emacs string manipulation library.
 
 In-fact, we can [[https://github.com/knupfer/haskell-emacs][write Emacs extensions using Haskell directly]].
 
-* spacing  newpage                                          :ignore:
-#+latex: \newpage
 * Macros
+:PROPERTIES:
+:CUSTOM_ID: macros
+:END:
 
   Macros let us add new syntax, like ~let1~ for single lets:
   #
   # Need to have a space before using ‘parallel’.
   #
-  #+begin_parallel org
+  #+begin_parallel 2 :bar t
      #+BEGIN_SRC emacs-lisp
- ;; Noisy parens!
- (let ((x "5")) (message x))
+     ;; Noisy parens!
+     (let ((x "5")) (message x))
 
- ;; Better.
- (let1 x "5" (message x))
+     ;; Better.
+     (let1 x "5" (message x))
 
- ;; How?
- (defmacro let1 (var val &rest body)
-  `(let ((,var ,val)) ,@body))
+     ;; How?
+     (defmacro let1 (var val &rest body)
+      `(let ((,var ,val)) ,@body))
 
- ;; What does it look like?
- (macroexpand
-   '(let1 x "5" (message x)))
- ;; ⇒ (let ((x 5)) (message x))
- #+END_SRC
-   \columnbreak
+     ;; What does it look like?
+     (macroexpand
+       '(let1 x "5" (message x)))
+     ;; ⇒ (let ((x "5")) (message x))
+     #+END_SRC
+#+columnbreak:
      #+BEGIN_SRC emacs-lisp
- ;; No progn; (first x y z) ≈ x
- (defmacro first (&rest body)
-  (car `,@body))
+     ;; No progn; (first x y z) ≈ x
+     (defmacro first (&rest body)
+      (car `,@body))
 
- ;; Need to use “progn”!
- (defmacro not-first (&rest body)
-  `(progn ,@(cdr `,@body)))
+     ;; Need to use “progn”!
+     (defmacro not-first (&rest body)
+      `(progn ,@(cdr `,@body)))
 
- (macroexpand '(not-first x y z))
- ;; `,@body       ⇒ (x y z)
- ;; (cdr `,@body) ⇒ (y z)
- ;; `(progn ,@(cdr `,@body))
- ;;        ⇒ (progn y z)
-#+END_SRC
+     (macroexpand '(not-first x y z))
+     ;; `,@body       ⇒ (x y z)
+     ;; (cdr `,@body) ⇒ (y z)
+     ;; `(progn ,@(cdr `,@body))
+     ;;        ⇒ (progn y z)
+     #+END_SRC
 
   :Try_it_out:
   #+BEGIN_SRC emacs-lisp
@@ -971,7 +978,7 @@ In-fact, we can [[https://github.com/knupfer/haskell-emacs][write Emacs extensio
 
   #+end_parallel
 
-  0. Certain problems are elegantly solved specific language constructs;
+  0. Certain problems are elegantly solved by specific language constructs;
      e.g., list operations are generally best defined by pattern matching.
      # Likewise for any ADT.
 
@@ -996,7 +1003,6 @@ In-fact, we can [[https://github.com/knupfer/haskell-emacs][write Emacs extensio
       [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Backquote.html][ ~,@~ splice comma]]  --we need to ensure there's a ~progn~.
 
        Use list elements in-place:
-       #+latex: \vspace{-1em}
        | ~`(pre ,@(list s₀ ⋯ sₙ) post) ≈ `(pre s₀ ⋯ sₙ post)~ |
        #
        # This works:  `(pre ,@'(s0 ⋯ sn) post)
@@ -1005,75 +1011,67 @@ In-fact, we can [[https://github.com/knupfer/haskell-emacs][write Emacs extensio
        # Woah!
 
 + ~macroexpand~ takes /code/ and expands any macros in it. It's useful in debugging macros.
-  The above ‘equations’ can be checked by running ~macroexpand~; \newline e.g.,
+  The above ‘equations’ can be checked by running ~macroexpand~; e.g.,
   ~(when c s₀ ⋯ sₙ) ≈ (if c (progn s₀ ⋯ sₙ) nil)~ holds since:
 
    #+BEGIN_SRC elisp
-(macroexpand '(when c s₀ ⋯ sₙ)) ;; ⇒ (if c (progn s₀ ⋯ sₙ))
-#+END_SRC
+   (macroexpand '(when c s₀ ⋯ sₙ)) ;; ⇒ (if c (progn s₀ ⋯ sₙ))
+   #+END_SRC
 
 + If ~var~ is an argument to a macro where ~,var~ occurs multiple times, then since
   arguments to macros are raw source code, each occurrence of ~,var~ is an execution of the
   code referenced by ~var~.
 
-  #+latex: \room
   Avoid such repeated execution by using a ~let~ to capture the result, call it ~res~, once
   and use the ~res~ in each use site.
 
-  #+latex: \room
   Now we've made use of the name ~res~ and our users cannot use that name correctly.
   Avoid such /unintended/ capture by using ~gensym~ to provide us with a globally unique
   name which is bound to a variable, say ~r~, then we bind the result of executing ~var~
   to the fresh name ~,r~.
 
-  #+latex: \room
   Whence: ~`(⋯,var⋯,var⋯)~
-    @@latex:\newline{\color{white}.}\hspace{2em}@@
     ~⇒ (let ((r (gensym))) `(let ((,r ,var)) ⋯,r⋯,r⋯))~.
 
-  #+latex: \room
   Note that the name ~r~ is outside the backquote; it is part of code that is run
   at macro expansion time, not runtime. The value of the final ~let~ is then the backquoted
   matter, which makes /no/ reference to ~r~, but instead makes use of the name it
   refers to, ~,r~. Neato!
 
-  #+latex: \room
   Ex., remove repeated execution from ~(defmacro twice (var) `(list ,var ,var))~.
   :Try_it_out:
   #+BEGIN_SRC emacs-lisp
-(defmacro twice (var)
-  `(list ,var ,var))
+  (defmacro twice (var)
+    `(list ,var ,var))
 
-(macroexpand '(twice x))
+  (macroexpand '(twice x))
 
-(twice 3)
-(twice (progn (insert "\nwow") 3))
+  (twice 3)
+  (twice (progn (insert "\nwow") 3))
 
-(defmacro duplicate (var)
-  (let1 r (gensym)
-    `(let1 ,r ,var
-       (list ,r ,r)
+  (defmacro duplicate (var)
+    (let1 r (gensym)
+      `(let1 ,r ,var
+         (list ,r ,r)
+      )
     )
   )
-)
 
-(duplicate 3)
-(duplicate (progn (insert "\nwow") 3))
-#+END_SRC
+  (duplicate 3)
+  (duplicate (progn (insert "\nwow") 3))
+  #+END_SRC
   :End:
 
-+ Test that you don't have accidentally variable capture by passing in an insert
++ Test that you don't have accidental repeated execution by passing in an ~insert~
    statement and see how many times insertions are made.
 
 + Macros that /intentionally/ use variable capture as a feature, rather than a bug,
   to provide names available in the macro body are called ‘anaphoric macros’.
 
-  #+latex: \room
   E.g., ~(split list no yes)~ provides the names ~head, tail~ in the ~yes~ body
   to refer to the head and tail of the given ~list~, say via a ~let~, but not so in the
   ~no~ argument for when ~list~ is empty. Whence, elegant pattern matching on lists.
 
-  #+latex: \room
   Exercise: Define ~split~.
   :Try_it_out:
 #+BEGIN_SRC emacs-lisp
@@ -1095,7 +1093,6 @@ In-fact, we can [[https://github.com/knupfer/haskell-emacs][write Emacs extensio
 + /Macros/ let us manipulate a program's abstract syntax tree, usually
   by delaying some computations --easy since Elisp lets us treat code as data.
 
-#+latex: \room
 ~`(e₀ e₁ ⋯ eₖ)~ is known as a /quasi-quote/: It produces syntactic data like ~quote~
   but allows computations to occur --any expression prefixed with a comma as in ~,e₃~--
   thereby eagerly evaluating some and delaying evaluation of others.
@@ -1120,8 +1117,7 @@ In-fact, we can [[https://github.com/knupfer/haskell-emacs][write Emacs extensio
 
 We've added new syntax to Elisp!
 
-#+latex: \room
-The above ‘equations’ can be checked by running ~macroexpand~; \newline e.g.,
+The above ‘equations’ can be checked by running ~macroexpand~; e.g.,
 ~(when c s₀ ⋯ sₙ) ≈ (if c (progn s₀ ⋯ sₙ) nil)~ holds since
 
 #+BEGIN_SRC elisp
@@ -1130,8 +1126,6 @@ The above ‘equations’ can be checked by running ~macroexpand~; \newline e.g.
 
 Woah!
 
-* spacing COMMENT newpage                                                    :ignore:
-#+latex: \newpage
 * COMMENT Hooks
 + We can ‘hook’ methods to run at particular events.
 + Hooks are lists of functions that are, for example, run when a mode is initialised.
@@ -1158,16 +1152,15 @@ is initialised with org-mode.
 
 + The ~'after-init-hook~ event will run functions after the rest of the init-file has finished loading.
 
-* spacing vfill                                                     :ignore:
-\vfill
-
 * ~read~ and ~print~
+:PROPERTIES:
+:CUSTOM_ID: read-and-print
+:END:
 
 ‘Reading’ means parsing an expression in textual form and producing a lisp object.
-E.g., this is a way to load a lisp file. ‘Printing’ a lisp object mean producing
+E.g., this is a way to load a lisp file. ‘Printing’ a lisp object means producing
 a textual representation. These operations, in lisp, are mostly inverse.
 
-#+latex: \room
 The ~read-from-string~ command works just like the ~read~ command, but
 lets us read a lisp object from a string instead of directly from the console.
 
@@ -1185,17 +1178,17 @@ lets us read a lisp object from a string instead of directly from the console.
 
 Lisp makes writing a REPL astonishingly easy: “Loop as follows:
 Print the result of evaluating what is read at the prompt.”
+
 #+BEGIN_SRC emacs-lisp
-(loop (print (eval (read))))  ;; Beautiful ♥‿♥
+(cl-loop (print (eval (read))))  ;; Beautiful ♥‿♥
 #+END_SRC
 
- + ~loop~ merely loops forever.
+ + ~cl-loop~ merely loops forever.
 
  The ~print~ and ~read~ commands work on all kinds of data, such as lists of data
    structures. Hence, we must use quotes if we want to read a string rather than a
    symbol, for example.
 
-#+latex: \room
 A major problem with this REPL is that ~eval~ executes any, potentially malicious,
 Lisp command entered by the user. Ideally one checks the read lisp object is
 safe ---say, it is one of some allowable commands--- and only then evaluates it.
@@ -1206,9 +1199,9 @@ safe ---say, it is one of some allowable commands--- and only then evaluates it.
 (defun h () (message-box "h was called"))
 (setq safe-commands '(f g h))
 
-;; This reply can only execute: (f), (g), (h), quit
+;; This REPL can only execute: (f), (g), (h), quit
 (catch 'quit
-(loop
+(cl-loop
   (let ((sexp (read)))
     (when (equal sexp 'quit) (throw 'quit "byebye"))
     (if (member (car sexp) safe-commands)
@@ -1220,45 +1213,3 @@ safe ---say, it is one of some allowable commands--- and only then evaluates it.
 * TODO COMMENT Format --land of lisp
 
 Format :: 223 discuss a and s, ~& for printing a new line if need be whence no ugly empty lines, 228 for ~t, 231 for printings lists. Format is a dsl, there's so much!
-
-* COMMENT Making README.md
-
-C-c C-c: Evaluate src block.
-
-#+NAME: make-readme
-#+BEGIN_SRC elisp :results none
-(with-temp-buffer
-    (insert
-    "#+EXPORT_FILE_NAME: README.md
-     ,#+HTML: <h1> ElispCheatSheet </h1>
-     ,#+OPTIONS: toc:nil d:nil
-     # Toc is displayed below at a strategic position.
-
-     Quick reference to the core language of Emacs ---Editor MACroS.
-
-     ◈ [[https://alhassy.github.io/ElispCheatSheet/][Website]] ◈
-
-     ( It's mostly Common Lisp in Elisp syntax, for now; based on reading Land of Lisp. )
-     # ( Much Emacs Lisp was utilised in making my [[blog][https://alhassy.github.io]] )
-
-     ,*The listing sheet, as PDF, can be found
-     [here]({{{URL}}}/blob/master/CheatSheet.pdf)*,
-     while below is an unruly html rendition.
-
-     This reference sheet is built around
-     [[https://github.com/alhassy/CheatSheet][an Org-mode CheatSheet system]].
-
-     ,#+TOC: headlines 2
-     ,#+INCLUDE: CheatSheet.org
-    ")
-    ;; (set-visited-file-name "ReadIt2.md")
-    (org-mode)
-    (org-md-export-to-markdown)
-)
-#+END_SRC
-
-* COMMENT footer
-
-# Local Variables:
-# eval: (progn (org-babel-goto-named-src-block "make-readme") (org-babel-execute-src-block) (outline-hide-sublevels 1))
-# End:
