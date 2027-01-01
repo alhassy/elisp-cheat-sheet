@@ -623,4 +623,4 @@ A major problem with this REPL is that `eval` executes any, potentially maliciou
 
 All three are made from [`CheatSheet.org`](CheatSheet.org), by way of
 [`ox-cheat-sheet`](https://github.com/alhassy/ox-cheat-sheet), with which you can make your own sheets.
-Found a mistake? [Tell us](https://github.com/alhassy/ElispCheatSheet/issues)!
+Found a mistake? [Tell us](https://github.com/alhassy/elisp-cheat-sheet/issues)!
