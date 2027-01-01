@@ -32,6 +32,4 @@ Elisp syntax, based on reading [Land of Lisp](http://landoflisp.com/).
 [`ox-cheat-sheet`](https://github.com/alhassy/ox-cheat-sheet), an Org-mode exporter with which you can make your own
 sheets. To make the PDF yourself: install that, open `CheatSheet.org` in Emacs, and press <kbd>C-c C-e K O</kbd>.
 
-(The directory `CheatSheet.pdf/` and `index.html` only forward the old addresses to the new ones.)
-
 Found a mistake? [Tell us](https://github.com/alhassy/ElispCheatSheet/issues)!
