@@ -5,6 +5,10 @@
 <a href="https://alhassy.com/elisp-cheat-sheet.pdf"><img src="https://img.shields.io/badge/PDF-colourful_cheat_sheet-success?logo=gnuemacs&logoColor=white" alt="PDF: colourful cheat sheet"></a>
 </p>
 
+<p align="center">
+<a href="https://alhassy.com/elisp-cheat-sheet"><img src="docstring-tooltips.png" width="450" alt="The web page, where hovering over a function shows its docstring" title="See the web page"></a>
+</p>
+
 A quick reference to the core language of Emacs ---Editor MACroS. The entire sheet is below; it's also a
 [web page](https://alhassy.com/elisp-cheat-sheet), and a [PDF](https://alhassy.com/elisp-cheat-sheet.pdf) to print.
 

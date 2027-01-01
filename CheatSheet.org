@@ -1237,6 +1237,8 @@ GitHub shows README.md, which has this entire sheet; C-c C-c on the following bl
     (insert "<h1 align=\"center\">Elisp Cheat Sheet</h1>\n\n<p align=\"center\">\n"
             (funcall badge "HTML" "colourful_web_page" "blueviolet" "https://alhassy.com/elisp-cheat-sheet")
             (funcall badge "PDF" "colourful_cheat_sheet" "success" "https://alhassy.com/elisp-cheat-sheet.pdf")
+            "</p>\n\n<p align=\"center\">\n<a href=\"https://alhassy.com/elisp-cheat-sheet\"><img src=\"docstring-tooltips.png\" width=\"450\" "
+            "alt=\"The web page, where hovering over a function shows its docstring\" title=\"See the web page\"></a>\n"
             "</p>\n\nA quick reference to the core language of Emacs ---Editor MACroS. The entire sheet is below; it's also a\n"
             "[web page](https://alhassy.com/elisp-cheat-sheet), and a [PDF](https://alhassy.com/elisp-cheat-sheet.pdf) to print.\n\n"
             ;; GitHub drops tooltips, so their text would only clutter the file.
