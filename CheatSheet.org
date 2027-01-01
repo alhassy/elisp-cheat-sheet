@@ -1213,3 +1213,35 @@ safe ---say, it is one of some allowable commands--- and only then evaluates it.
 * TODO COMMENT Format --land of lisp
 
 Format :: 223 discuss a and s, ~& for printing a new line if need be whence no ugly empty lines, 228 for ~t, 231 for printings lists. Format is a dsl, there's so much!
+
+* COMMENT Making README.md
+:PROPERTIES:
+:CUSTOM_ID: making-readme-md
+:END:
+
+GitHub shows README.md, which has this entire sheet; C-c C-c on the following block makes it anew.
+
+#+begin_src emacs-lisp :results silent :eval yes
+(require 'ox-gfm)
+(require 'ox-extra)
+(require 'org-special-block-extras)
+(ox-extras-activate '(ignore-headlines))
+(org-special-block-extras-mode 1)
+(let* ((badge (lambda (kind words colour url)
+                (format "<a href=\"%s\"><img src=\"https://img.shields.io/badge/%s-%s-%s?logo=gnuemacs&logoColor=white\" alt=\"%s: %s\"></a>\n"
+                        url kind words colour kind (string-replace "_" " " words))))
+       (org-md-toplevel-hlevel 2)
+       (org-export-use-babel nil)
+       (sheet (org-export-as 'gfm nil nil t '(:with-toc nil :with-drawers nil :with-tags nil :section-numbers nil :exclude-tags ("web" "noexport")))))
+  (with-temp-file "README.md"
+    (insert "<h1 align=\"center\">Elisp Cheat Sheet</h1>\n\n<p align=\"center\">\n"
+            (funcall badge "HTML" "colourful_web_page" "blueviolet" "https://alhassy.com/elisp-cheat-sheet")
+            (funcall badge "PDF" "colourful_cheat_sheet" "success" "https://alhassy.com/elisp-cheat-sheet.pdf")
+            "</p>\n\nA quick reference to the core language of Emacs ---Editor MACroS. The entire sheet is below; it's also a\n"
+            "[web page](https://alhassy.com/elisp-cheat-sheet), and a [PDF](https://alhassy.com/elisp-cheat-sheet.pdf) to print.\n\n"
+            ;; GitHub drops tooltips, so their text would only clutter the file.
+            (replace-regexp-in-string "</?abbr\\(?: [a-z]+=\"[^\"]*\"\\)*>" "" (string-trim sheet))
+            "\n\n---\n\nAll three are made from [`CheatSheet.org`](CheatSheet.org), by way of\n"
+            "[`ox-cheat-sheet`](https://github.com/alhassy/ox-cheat-sheet), with which you can make your own sheets.\n"
+            "Found a mistake? [Tell us](https://github.com/alhassy/ElispCheatSheet/issues)!\n")))
+#+end_src
